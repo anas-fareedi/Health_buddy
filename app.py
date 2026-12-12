@@ -169,6 +169,7 @@ def get_llm():
     return _llm
 
 @app.route("/health", methods=["GET"])
+@limiter.exempt
 def health():
     """Lightweight health check endpoint for deployment port probes."""
     return jsonify({"status": "healthy"}), 200
